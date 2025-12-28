@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block maincontent %}
+{% block body %}
+<div>&nbsp;</div>
+<div class="text-center" style="margin-top:180px; margin-bottom:180px;">
+    <h1>Thanks You..!</h1>
+    <br>
+    <p>Your appointment request has been submitted.</p>
+
+    <button onclick="redirect()">Go To Home</button>
+    <script type="text/javascript">
+        function redirect(){
+            window.location.href="http://localhost:8000/";
+        }
+    </script>
+</div>
+
+{% endblock %}
+{% endblock maincontent %}

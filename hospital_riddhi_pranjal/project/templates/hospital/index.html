@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block maincontent %}
+<!--Main Content Start-->
+<div class="main-content">
+  <!--Welcome Section-->
+  <section class="welcome-section">
+    <div class="container">
+      <div class="row">
+        <div class="welcome-box">
+          <div class="col-md-6 col-sm-6">
+            <div class="welcome-text">
+              <div class="sectio-title-2"> <strong>Welcome to your</strong>
+                <h2>lifetech Hospital</h2>
+              </div>
+              <p> THE BEST MULTISPECIALITY HOSPITAL OF GUJARAT crowned with trust, brings to the table a class of its own.
+              </p>
+              <p>Making the healthcare group a key player in keeping Western India ahead of the curve, Lifetech Hospitals has the mission to extend World Class healthcare solutions to the community through advances in medical technology & research.
+
+              </p>
+              <p>Lifetech hoapital has been striving to create milestones of recovery stories since inception. We have been restoring hope and health while being recognized for sheer dedication, precision, excellence and selfless service. Whether it is about our sound infrastructure, team of experts, cordinated care, transparent pricing or emergency services, we have been constantly recieving words of appreciation. </p>
+              <strong class="signature">Dr. Bhavesh Roy</strong>
+              <h6 class="designation">LIFETECH HOSPITAL</h6>
+            </div>
+          </div>
+          <div class="col-md-6 col-sm-6">
+            <div> <img src="{% static 'heartcare/images/welcome.jpg' %}" alt=""> </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--Welcome Section End-->
+
+  <!--Home Services Start-->
+  <section class="home-features">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 col-sm-4">
+          <div class="features-box">
+            <h3>Cardio Monitoring</h3>
+            <p>A cardiac event monitor is a device that you control to record the electrical activity of your heart (ECG). This device is about the size of a pager. Cardiac event monitors are used when you need long-term monitoring of symptoms that occur less than daily.</p>
+            
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-4">
+          <div class="features-box selected">
+            <h3>Gastroenterology</h3>
+            <p>Gastroenterology deals with the diagnosis and treatment of complications of the gastrointestinal tract, i.e. the stomach and small intestine. A gastroenterologist deals with patients suffering from abdominal pain and cramping</p>
+           
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-4">
+          <div class="features-box">
+            <h3>Emergency Help</h3>
+            <p><span>Monday-Friday:</span> Full Day<br>
+              <span>Satuday:</span> Full Day<br>
+              <span>Sunday:</span> 7:00am - 05:00pm<br>
+            </p>
+            <br>
+            <p>Callfor Info: +9876543210</p>
+            <br>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--Home Services End-->
+
+
+</div>
+<!--Main Content End-->
+{% endblock maincontent %}

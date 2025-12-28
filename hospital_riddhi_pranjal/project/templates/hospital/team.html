@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block maincontent %}
+
+<div class="main-content">
+  <div class="team-page">
+    <div class="container" style="min-height:300px;">
+
+    <h2>Our Expert Doctors</h2>
+    <br><br>
+
+      <table class="table table-bordered">
+
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Speciality</th>
+            <th>Experience</th>
+            <th>Phone</th>
+            <th>View</th>
+          </tr>
+        </thead>
+        <tbody>
+
+        {% for doctor in object_list %}
+          <tr>
+            <td>{{ doctor.first_name }} {{ doctor.last_name }}</td>
+            <td>{{ doctor.speciality }}</td>
+            <td>{{ doctor.experience }}</td>
+            <td>{{ doctor.phone }}</td>
+            <td> <a href="{% url 'plogin' %}">Contact</a> </td>
+          </tr>
+        {% endfor %}
+
+
+        </tbody>
+
+    </table>
+
+    </div>
+
+  </div>
+</div>
+<!--Main Content End-->
+{% endblock maincontent %}

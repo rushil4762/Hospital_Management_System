@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block maincontent %}
+<div class="container">
+
+    <div class="row">
+      <div style="margin: 0 auto;max-width: 700px;">
+         <div class="panel panel-default" style="margin-top:140px;">
+            <div class="panel-body">
+               <br>
+               <h3>Doctor Login</h3>
+               {% if error_message %}
+               <strong>{{ error_message }}</strong>
+               {% endif %}
+
+               <form class="form-horizontal" style="margin:15px;" role="form" action="#" method="post" enctype="multipart/form-data">
+                  {% csrf_token %}
+                  <div class="form-group">
+                     <label for="id_username">
+                     Username:
+                     </label>
+                     <div class="login-right">
+                        <input id="id_username" maxlength="60" class="form-control" name="username" type="text" style="width: 100%;">
+                     </div>
+                  </div>
+                  <div class="form-group">
+                     <label for="id_password">
+                     Password:
+                     </label>
+                     <div>
+                        <input id="id_password" maxlength="60" name="password" class="form-control" type="password" style="width: 100%;">
+                     </div>
+                  </div>
+                  <div class="form-group">
+                     <div>
+                        <button type="submit" class="btn btn-success">Submit</button>
+                     </div>
+                  </div>
+               </form>
+            </div>
+            <div class="panel-footer">
+               Don't have an account? <a href="{% url 'dregister' %}">Click here</a> to register.
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+<br>
+<br>
+{% endblock maincontent %}
+

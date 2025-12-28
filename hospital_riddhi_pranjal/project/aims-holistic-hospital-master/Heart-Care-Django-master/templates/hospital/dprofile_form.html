@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block maincontent %}
+ <style type="text/css">
+    	.wt input{
+            display: block;
+            width: 100%;
+            height: 34px;
+            padding: 6px 12px;
+            font-size: 14px;
+            line-height: 1.42857143;
+            color: #555;
+            background-color: #fff;
+            background-image: none;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+    	}
+    </style>
+<div class="container" >
+<b>
+   <div class="row">
+        <div style="margin: 0 auto;max-width: 700px;">
+            <div class="panel panel-default" style="margin-top:140px;">
+                <div class="panel-body">
+
+                   <form method="post" class="form-horizontal">
+  					{% csrf_token %}
+  					{% for field in form %}
+						<div class="form-group wt">
+							<div>
+							<span class="text-danger small">{{ field.errors }}</span>
+							</div>
+							<label class="control-label" style="margin-left:20px;">{{ field.label_tag }}</label>
+							<div class="col-sm-12" >{{ field }}</div>
+						</div>
+					{% endfor %}
+
+					<div class="form-group">
+					<div style="margin-left:15px;">
+					  <button type="submit" class="btn btn-success">Save</button>
+					</div>
+					</div>
+					</form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</b>
+</div>
+
+
+ <style type="text/css">
+      .wt input{
+        width: 100%;
+      }
+</style>
+{% endblock maincontent %}

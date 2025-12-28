@@ -1,0 +1,74 @@
+{% load static %}
+<footer class="footer">
+
+ {% if not request.user.is_authenticated %}
+  <div class="footer-widgets">
+    <div class="container">
+      
+      <div class="row">
+        
+        <div class="col-md-4 col-sm-6">
+           <div class="widget">
+            <h3>DOCTOR</h3>
+            <ul>
+              
+              <li>
+               <a href="{% url 'dlogin' %}">Login</a>
+              </li>
+              <li>
+                <a href="{% url 'dregister' %}">Signup</a>
+              </li>
+
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+           <div class="widget">
+            <h3>RECEPTIONIST</h3>
+            <ul>
+              
+              <li>
+                 <a href="{% url 'rlogin' %}">Login</a>
+              </li>
+              <li>
+                <a href="{% url 'rregister' %}">Signup</a>
+              </li>
+
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-4 col-sm-6">
+           <div class="widget">
+            <h3>PATIENT</h3>
+            <ul>
+              
+              <li>
+                <a href="{% url 'plogin' %}">Login</a>
+              </li>
+              <li>
+                <a href="{% url 'pregister' %}">Signup</a>
+              </li>
+
+            </ul>
+          </div>
+        </div>        
+
+      </div>
+
+    </div>
+  </div>
+
+
+{% endif %}
+
+  <div>
+    <div class="container">
+      <div class="row">
+          <p style="text-align: center;"><strong>LIFETECH HOSPITAL</strong> © {% now 'Y' %}</p>
+      </div>
+    </div>
+  </div>
+
+</footer>

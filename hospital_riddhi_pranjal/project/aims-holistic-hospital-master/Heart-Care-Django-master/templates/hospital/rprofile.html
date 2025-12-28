@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block maincontent %}
+<br>
+  <div class="container" >
+
+    <div class="row" style="min-height: 600px">
+    <div class=" col-md-11 toppad">
+
+          <div class="panel panel-info" style="margin-top:80px;">
+            <div class="panel-heading">
+
+              <h3 class="panel-title text-info "><strong>{{user.receptionist.first_name}} {{user.receptionist.last_name}} </strong></h3>
+                          </div>
+                          <br>
+                          <div class="panel-body">
+                            <div class="row">
+                              <div class=" col-md-9 col-lg-9 ">
+                                <table class="table table-user-information">
+                                  <tbody>
+                                    <tr>
+                                      <td>Name:</td>
+                                      <td>{{user.receptionist.first_name}} {{user.receptionist.last_name}}</td>
+                                    </tr>
+
+                                    <tr>
+                                      <td>City:</td>
+                                      <td>{{user.receptionist.city}}</td>
+                                    </tr>
+
+                                    <tr>
+                                      <td>Phone:</td>
+                                      <td>{{user.receptionist.phone}}</td>
+                                    </tr>
+
+                                    <tr>
+                                      <td>Address:</td>
+                                      <td>{{user.receptionist.address}}</td>
+                                    </tr>
+
+                                     <tr>
+                                      <td>Gender:</td>
+                                      <td>{{user.receptionist.gender}}</td>
+                                    </tr>
+
+                                  </tbody>
+                                </table>
+                                <div class="container">
+                                <div class="row">
+                                  <div class="col">
+                                  <a class="btn btn-success" href="{% url 'rupdate' user.id %}">Edit</a>
+                                </div>
+
+                                </div>
+                          </div>
+                </div>
+              </div>
+            </div>
+        </div>
+        </div>
+    </div>
+  </div>
+  <br>
+
+{% endblock maincontent %}

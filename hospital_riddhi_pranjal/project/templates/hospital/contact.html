@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block maincontent %}
+<!--inner banner-->
+<div class="inner-banner">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-7">
+        <h1>Contact</h1>
+      </div>
+      <div class="col-md-5">
+        <ol class="breadcrumb">
+          <li><a href="{% url 'index' %}">Home</a></li>
+          <li class="active">Contact</li>
+        </ol>
+     </div>
+    </div>
+  </div>
+</div>
+<!--inner banner End-->
+
+<!--Main Content Start-->
+<div class="main-content">
+  <div class="contact">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-7">
+        
+          <form >
+            {% csrf_token %}
+            <div class="contact-form">
+              <div class="col-md-12">
+                <h3>Get in Touch</h3>
+              </div>
+              <div class="col-md-6">
+                <div class="input-group">
+                  <input type="text" class="form-control" placeholder="Your Name *" name="name" id="name" >
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="input-group">
+                  <input type="email" class="form-control" placeholder="Email *" name="email" id="email" >
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="input-group">
+                  <input type="text" class="form-control" id="phone" placeholder="Phone *" name="phone" >
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="input-group">
+                  <input type="text" class="form-control" id="subject" placeholder="Subject" name="subject">
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="input-group">
+                  <textarea placeholder="Your Message *" id="message" name="message"></textarea>
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="input-group text-center">
+                  <input type="button" onclick="redirectMe()" class="submit-btn" value="Get Contact">
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="col-md-5">
+          <div class="contact-address">
+            <h5>Contact Information:</h5>
+            <ul>
+              <li> <span class="icon"><i class="fa fa-hospital-o" aria-hidden="true"></i></span> <span
+                  class="add-text">Shivalik Building<br>
+                  near Sola Bridge Ahmedabad,<br>
+                  Gujarat,India </span> </li>
+              <li> <span class="icon"><i class="fa fa-phone" aria-hidden="true"></i> </span> <span class="add-text">+91
+                  9876 5433<br>
+                  +91 6589 9874</span> </li>
+              <li> <span class="icon"><i class="fa fa-envelope-o" aria-hidden="true"></i> </span> <span
+                  class="add-text"><strong>For Inquiry:</strong> info@Lifetech.com</span> </li>
+              <li> <span class="icon"><i class="fa fa-globe" aria-hidden="true"></i> </span> <span
+                  class="add-text"><strong>For Details:</strong> www.Lifetech.com</span> </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+
+
+function redirectMe() {
+
+  var name =   document.getElementById("name").value;
+  var email =  document.getElementById("email").value;
+  var phone =  document.getElementById("phone").value;
+  var message = document.getElementById("message").value;
+  
+  if (name == "") {
+      alert("Name must be filled out");
+     return false;
+  } else if(email == ""){
+      alert("Email must be filled out");
+      return false;
+  }else if(phone == ""){
+      alert("Phone must be filled out");
+      return false;
+  } else if (message == ""){
+      alert("Message must be filled out");
+      return false;
+  }
+  else {
+ 
+    alert('Your query has been submitted.!\nThanks for connect with us.! ');
+    window.location.href='http://localhost:8000/';
+    // return false;
+  }
+}
+
+
+
+    
+</script>
+<!--Main Content End-->
+{% endblock maincontent %}

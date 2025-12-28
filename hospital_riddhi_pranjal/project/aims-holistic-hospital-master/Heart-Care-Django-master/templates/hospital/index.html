@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block maincontent %}
+<!--Main Content Start-->
+<div class="main-content">
+  <!--Welcome Section-->
+  <section class="welcome-section">
+    <div class="container">
+      <div class="row">
+        <div class="welcome-box">
+          <div class="col-md-6 col-sm-6">
+            <div class="welcome-text">
+              <div class="sectio-title-2"> <strong>Welcome to your</strong>
+                <h2>Aims Holistic Hospital</h2>
+              </div>
+              <p> The Aims Holistic Hospital have latest technology machines with experty Heart specialist
+                doctors consectetur adipisicing elit. Distinctio vitae maiores enim ea atque? Natus iure autem
+                cumque, quaerat distinctio pariatur velit illo hic a eos accusamus deleniti totam repellendus
+                reiciendis, nobis vero dolorem nesciunt officia facere perspiciatis fugiat.</p>
+              <p>Sapiente accusamus repudiandae architecto corporis aspernatur. Eligendi, accusamus quas mollitia.
+                Natus iure autem cumque, quaerat distinctio pariatur velit illo hic a eos accusamus deleniti totam
+                repellendus reiciendis, nobis vero dolorem nesciunt officia facere perspiciatis fugiat.</p>
+              <strong class="signature">Tonny Stark</strong>
+              <h6 class="designation">Aims Holistic Hospital</h6>
+            </div>
+          </div>
+          <div class="col-md-6 col-sm-6">
+            <div> <img src="{% static 'heartcare/images/welcome.jpg' %}" alt=""> </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--Welcome Section End-->
+
+  <!--Home Services Start-->
+  <section class="home-features">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 col-sm-4">
+          <div class="features-box">
+            <h3>Cardio Monitoring</h3>
+            <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+              industry's standard dummy text ever since the 1500s.</p>
+            <p>Get Free Appointment</p>
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-4">
+          <div class="features-box selected">
+            <h3>First Aid</h3>
+            <p>Pellentesque ligula odio, tempor sit amet fringilla vitae, pulvinar ullamcorper quamenatibus et
+              magnis dis parturient montes nasce</p>
+            <p>Contact Us</p>
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-4">
+          <div class="features-box">
+            <h3>Emergency Help</h3>
+            <p><span>Monday-Friday:</span> Full Day<br>
+              <span>Satuday:</span> Full Day<br>
+              <span>Sunday:</span> 7:00am - 05:00pm<br>
+            </p>
+            <p>Callfor Info: +9876543210</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--Home Services End-->
+
+
+</div>
+<!--Main Content End-->
+{% endblock maincontent %}

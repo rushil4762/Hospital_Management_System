@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block maincontent %}
+<!--inner banner-->
+{% if messages %}
+<div class="alert alert-success text-center" id="alert-msg">
+  {% for message in messages %}
+  <h3>{{ message }}</h3>
+  {% endfor %}
+</div>
+{% endif %}
+
+
+<!--Main Content Start-->
+<div class="main-content padding-0">
+  <section class="appointment-form">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6"><img src="{% static 'heartcare/images/form-pic.jpg' %}" alt=""></div>
+        <div class="col-md-6">
+          <h3 style="margin-left:15px;"><strong>Please fill below details :</strong></h3>
+          {% if error_message %}
+               <strong style="color:red; margin-left:15px;">{{ error_message }}</strong>
+          {% endif %}
+
+          <form action="{% url 'save_appointment' %}" method="post">
+            {% csrf_token %}
+
+            <input class="form-control" name="patient_id" type="hidden" value="{{user.patient.id}}">
+
+            <div class="app-form">
+              <div class="col-md-6 col-sm-6">
+                <input class="form-control" placeholder="Name of patient *" type="text" name="name">
+              </div>
+              <div class="col-md-6 col-sm-6">
+                <input class="form-control" placeholder="Mobile no*" type="text" name="phone">
+              </div>
+              <div class="col-md-6 col-sm-6">
+                <input class="form-control" placeholder="Email Address*" type="text" name="email">
+              </div>
+              <div class="col-md-6 col-sm-6">
+                <select name="doctor">
+                  <option disabled>--Doctor--</option>
+                  {% for doctor in doctors %}
+                  <option value="{{ doctor.id }}">{{ doctor.first_name }} {{ doctor.last_name }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              <div class="col-md-6 col-sm-6">
+                <div class="input-group date">
+                  <input placeholder="Date *" name="date" class="form-control" type="date">
+                  <span class="input-group-addon"> <i class="fa fa-calendar" aria-hidden="true"></i> </span> </div>
+              </div>
+              <div class="col-md-6 col-sm-6">
+                <select name="time">
+                  <option disabled>--Time--</option>
+                  <option value="morning">Morning</option>
+                  <option value="evening">Evening</option>
+                </select>
+              </div>
+              <div class="col-md-12 text-center">
+                <textarea placeholder="Extra Note" name="note"></textarea>
+                <input value="Book Appointment" type="submit">
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<!--Main Content End-->
+{% endblock maincontent %}

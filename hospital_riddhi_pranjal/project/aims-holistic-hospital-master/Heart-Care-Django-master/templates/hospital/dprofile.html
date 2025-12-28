@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block maincontent %}
+<br>
+	<div class="container">
+
+		<div class="row">
+		<div class=" col-md-11 toppad">
+
+          <div class="panel panel-info" style="margin-top:80px;">
+            <div class="panel-heading">
+
+              <h3 class="panel-title text-info "><strong>{{user.doctor.first_name}} {{user.doctor.last_name}} </strong></h3>
+                          </div>
+                          <br>
+                          <div class="panel-body">
+                            <div class="row">
+                              <div class=" col-md-9 col-lg-9 ">
+                                <table class="table table-user-information">
+                                  <tbody>
+                                  	<tr>
+                                      <td>Name:</td>
+                                      <td>{{user.doctor.first_name}} {{user.doctor.last_name}}</td>
+                                    </tr>
+
+                                    <tr>
+                                      <td>City:</td>
+                                      <td>{{user.doctor.city}}</td>
+                                    </tr>
+
+                                    <tr>
+                                      <td>Phone:</td>
+                                      <td>{{user.doctor.phone}}</td>
+                                    </tr>
+
+                                    <tr>
+                                      <td>Address:</td>
+                                      <td>{{user.doctor.address}}</td>
+                                    </tr>
+
+                                    <tr>
+                                      <td>Speciality:</td>
+                                      <td>{{user.doctor.speciality}}</td>
+                                    </tr>
+
+                                    <tr>
+                                      <td>Details:</td>
+                                       <td>{{user.doctor.details}}</td>
+                                    </tr>
+
+                                     <tr>
+                                      <td>Gender:</td>
+                                      <td>{{user.doctor.gender}}</td>
+                                    </tr>
+
+                                    <tr>
+                                      <td>Experience:</td>
+                                      <td>{{user.doctor.experience}}
+                                      </td>
+                                    </tr>
+
+                                  </tbody>
+                                </table>
+                                <div class="container">
+                                <div class="row">
+                                  <div class="col">
+                                  <a class="btn btn-success" href="{% url 'dupdate' user.id %}">Edit</a>
+                                </div>
+
+                                </div>
+                  				</div>
+                </div>
+              </div>
+            </div>
+        </div>
+        </div>
+		</div>
+	</div>
+  <br>
+
+{% endblock maincontent %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block maincontent %}
+
+<div class="main-content">
+  <div class="team-page">
+    <div class="container"  style="min-height: 500px">
+
+    <h2>Appointment List</h2>
+    <br><br>
+
+      <table class="table table-bordered">
+
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>phone</th>
+            <th>email</th>
+            <th>doctor</th>
+            <th>date</th>
+            <th>time</th>
+            <th>note</th>
+          </tr>
+        </thead>
+        <tbody>
+
+        {% for appointment in object_list %}
+          <tr>
+            <td>{{ appointment.name }}</td>
+            <td>{{ appointment.phone }}</td>
+            <td>{{ appointment.email }}</td>
+            <td>{{ appointment.doctor }}</td>
+            <td>{{ appointment.date }}</td>
+            <td>{{ appointment.time }}</td>
+            <td>{{ appointment.note }}</td>
+          </tr>
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    </div>
+
+  </div>
+</div>
+<!--Main Content End-->
+{% endblock maincontent %}

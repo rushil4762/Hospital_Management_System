@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block maincontent %}
+
+<div class="main-content">
+  <div class="team-page">
+    <div class="container"  style="min-height: 500px">
+
+    <h2>Receptionist List</h2>
+    <br><br>
+
+      <table class="table table-bordered">
+
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>City</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Gender</th>
+          </tr>
+        </thead>
+        <tbody>
+
+        {% for receptionist in object_list %}
+          <tr>
+            <td>{{ receptionist.first_name }} {{ receptionist.last_name }}</td>
+            <td>{{ receptionist.city }}</td>
+            <td>{{ receptionist.phone }}</td>
+            <td>{{ receptionist.address }}</td>
+            <td>{{ receptionist.gender }}</td>
+          </tr>
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    </div>
+
+  </div>
+</div>
+<!--Main Content End-->
+{% endblock maincontent %}

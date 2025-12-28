@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block maincontent %}
+
+<h2 class="ml-3" style="margin-left:30px;"><b>Feedback :</b></h2>
+<hr/>
+ 
+{% block body %}
+{% load crispy_forms_tags %}
+<div class="col-sm-7" style="margin-left:30px;">
+<b>
+	<div style="padding: 10px;">	
+    	<form action="#" method="POST">
+        	{% csrf_token %}
+        	{{ form|crispy }}
+        	<input type="submit" />
+    	</form>
+	</div>
+</b>
+</div>
+{% endblock %}
+{% endblock maincontent %}

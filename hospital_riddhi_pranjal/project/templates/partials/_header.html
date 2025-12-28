@@ -1,0 +1,84 @@
+{% load static %}
+<header class="site-header">
+  
+  <div class="nav-logo-area">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <nav class="navbar navbar-default">
+
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+
+              <!--------  Default menu Start -------------------->
+              {% if not request.user.is_authenticated %}
+
+              <ul class="nav navbar-nav">
+                <li><a href="{% url 'index' %}">Home</a></li>
+                <li><a href="{% url 'doctors' %}">Doctors</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+                <li><a href="{% url 'feedback' %}">Feedback</a></li>
+              </ul>
+
+              {% endif %}
+              <!--------  Default menu End -------------------->
+              <!--------  Doctor menu Start -------------------->
+              {% if request.user.is_doctor == 1 %}
+
+              <ul class="nav navbar-nav">
+                <li><a href="{% url 'index' %}">Home</a></li>
+                <li><a href="{% url 'receptionist-list' %}">Receptionist</a></li>
+                <li><a href="{% url 'doctor_wise_appointment_list' %}">Appointment</a></li>
+                <li><a href="{% url 'doctor_wise_patient_list' %}">Patient</a></li>
+                <li><a href="{% url 'report' %}">Report</a></li>
+                <li><a href="{% url 'dprofile' %}">Profile</a></li>
+              </ul>
+
+              {% endif %}
+              <!--------  Doctor menu End ---------------------------->
+              <!--------  Receptionist menu Start -------------------->
+
+              {% if request.user.is_receptionist == 1 %}
+
+              <ul class="nav navbar-nav">
+                <li><a href="{% url 'index' %}">Home</a></li>
+                <li><a href="{% url 'dappointment-list' %}">Appointment</a></li>
+                <li><a href="{% url 'patient-list' %}">Patient</a></li>
+                <li><a href="{% url 'payment-list' %}">Payment</a></li>
+                <li><a href="{% url 'rprofile' %}">Profile</a></li>
+              </ul>
+
+              {% endif %}
+
+              <!--------  Receptionist menu End -------------------->
+              <!--------  Patient menu Start -------------------->
+              {% if request.user.is_patient == 1 %}
+
+              <ul class="nav navbar-nav">
+                <li><a href="{% url 'index' %}">Home</a></li>
+                <li><a href="{% url 'patient_appointment_list' %}">Appointment</a></li>
+                <li><a href="{% url 'patient-payment' %}">Payment</a></li>
+                <li><a href="{% url 'pprofile' %}">Profile</a></li>
+              </ul>
+
+              {% endif %}
+
+              <!--------  Patient menu End -------------------->
+              {% if request.user.is_authenticated %}
+
+              <ul class="nav navbar-nav navbar-right">
+                <li>
+                  <a class="appoint" href="{% url 'logout' %}">Logout</a>
+                </li>
+              </ul>
+
+              {% endif %}
+
+            </div>
+            
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

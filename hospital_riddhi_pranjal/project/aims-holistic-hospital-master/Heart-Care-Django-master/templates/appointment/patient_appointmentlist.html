@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block maincontent %}
+
+<div class="main-content">
+  <div class="team-page">
+    <div class="container"  style="min-height: 500px">
+
+    <div class="row">
+      <div class="col-sm-4"><h2>Appointment List</h2></div>
+      <div class="col-sm-3 col-sm-offset-5"><a href="{% url 'appointment' %}"><button class="btn btn-primary btn-round">New Appointment</button></a></div>
+    </div>
+    <br><br>
+
+      <table class="table table-bordered">
+
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Shift</th>
+            <th>Note</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+
+        {% for appointment in object_list %}
+          <tr>
+            <td>{{ appointment.name }}</td>
+            <td>{{ appointment.phone }}</td>
+            <td>{{ appointment.email }}</td>
+            <td>{{ appointment.doctor }}</td>
+            <td>{{ appointment.date }}</td>
+            <td>{{ appointment.time }}</td>
+            <td>{{ appointment.note }}</td>
+            <td><button class="btn btn-small btn-danger" onclick="delete_appointment({{appointment.id}})">Delete</button></td></tr>
+        {% endfor %}
+        </tbody>
+
+    </table>
+
+    </div>
+
+  </div>
+</div>
+<script type="text/javascript">
+  function delete_appointment(val){
+    window.location.href="http://localhost:8000/delete_appointment/"+val;
+  }
+</script>
+<!--Main Content End-->
+{% endblock maincontent %}
